@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+/* Native <dialog> modal scroll containment (never use overflow: hidden on html/body) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsive semantic table with container queries & sticky headers */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 75vh);
+  container-type: inline-size;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.responsive-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.responsive-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.responsive-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #f8fafc;
+}
+
+.responsive-table thead th {
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.responsive-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #ffffff;
+  font-weight: 600;
+  color: #0f172a;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.responsive-table tbody td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.responsive-table tbody tr:hover th[scope="row"],
+.responsive-table tbody tr:hover td {
+  background: #f8fafc;
+}
+
+@container (width < 640px) {
+  .responsive-table,
+  .responsive-table thead,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table th,
+  .responsive-table td {
+    display: block;
+  }
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .responsive-table tbody th[scope="row"] {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 1rem;
+  }
+
+  .responsive-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: right;
+  }
+
+  .responsive-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .responsive-table tbody td::before {
+    font-weight: 600;
+    color: #64748b;
+    font-size: 0.75rem;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .proxy-spec-table td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .proxy-spec-table td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .proxy-spec-table td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .proxy-spec-table td:nth-child(5)::before { content: var(--label-5) ": "; }
+  .proxy-spec-table td:nth-child(6)::before { content: var(--label-6) ": "; }
+
+  .orders-spec-table td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .orders-spec-table td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .orders-spec-table td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .orders-spec-table td:nth-child(5)::before { content: var(--label-5) ": "; }
+  .orders-spec-table td:nth-child(6)::before { content: var(--label-6) ": "; }
+  .orders-spec-table td:nth-child(7)::before { content: var(--label-7) ": "; }
+
+  .indexer-campaigns-table td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .indexer-campaigns-table td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .indexer-campaigns-table td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .indexer-campaigns-table td:nth-child(5)::before { content: var(--label-5) ": "; }
+  .indexer-campaigns-table td:nth-child(6)::before { content: var(--label-6) ": "; }
+
+  .instant-logs-table td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .instant-logs-table td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .instant-logs-table td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .instant-logs-table td:nth-child(5)::before { content: var(--label-5) ": "; }
+  .instant-logs-table td:nth-child(6)::before { content: var(--label-6) ": "; }
+
+  .indexnow-logs-table td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .indexnow-logs-table td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .indexnow-logs-table td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .indexnow-logs-table td:nth-child(5)::before { content: var(--label-5) ": "; }
+  .indexnow-logs-table td:nth-child(6)::before { content: var(--label-6) ": "; }
+
+  .google-logs-table td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .google-logs-table td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .google-logs-table td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .google-logs-table td:nth-child(5)::before { content: var(--label-5) ": "; }
+
+  .queue-jobs-table td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .queue-jobs-table td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .queue-jobs-table td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .queue-jobs-table td:nth-child(5)::before { content: var(--label-5) ": "; }
+}

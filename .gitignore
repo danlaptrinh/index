@@ -1,0 +1,20 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local PostgreSQL cluster
+.pgdata/
+
+# Go binaries
+backend/proxy-server.exe
+backend/proxy-server
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
